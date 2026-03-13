@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دورة احتراف إدارة مزارع الموالح | د. أنور درهاب</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="انضم لأقوى دورة في إدارة مزارع الموالح مع الدكتور أنور درهاب. أسرار إنتاج 30 طن للفدان.">
+    <meta property="og:title" content="أكاديمية الموالح | دورة احتراف الإدارة">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            green: '#2e7d32',    
+                            darkGreen: '#1b5e20',
+                            orange: '#f39c12',   
+                            darkOrange: '#d35400',
+                            bg: '#f8fafc'        
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            scroll-behavior: smooth; 
+            overflow-x: hidden; 
+            background-color: #ffffff; 
+            line-height: 1.8;
+        }
+        /* تأثير التوهج للزر */
+        .glow-button { animation: glowing 2s infinite; }
+        @keyframes glowing {
+            0% { box-shadow: 0 0 5px rgba(37, 211, 102, 0.2); transform: scale(1); }
+            50% { box-shadow: 0 0 20px rgba(37, 211, 102, 0.6); transform: scale(1.02); }
+            100% { box-shadow: 0 0 5px rgba(37, 211, 102, 0.2); transform: scale(1); }
+        }
+        /* كروت التصميم */
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+        /* الزر العائم */
+        #mobile-cta {
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-cta.show { transform: translateY(0); }
+        /* الأسئلة الشائعة */
+        details > summary { list-style: none; outline: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: sweep .4s ease-in-out; }
+        @keyframes sweep {
+            0% { opacity: 0; transform: translateY(-10px) }
+            100% { opacity: 1; transform: translateY(0) }
+        }
+        /* تصميم مربعات العداد التنازلي */
+        .timer-box {
+            background-color: #dc2626; /* لون أحمر قوي */
+            color: #ffffff;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            min-width: 60px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 2px solid #b91c1c;
+        }
+        @media (min-width: 640px) {
+            .timer-box { min-width: 80px; padding: 12px 8px; border-radius: 0.75rem; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 bg-white">
+
+    <!-- شريط الإعلانات العلوي -->
+    <div class="bg-red-600 text-white px-2 py-2.5 text-center text-xs md:text-sm font-black sticky top-0 z-50 shadow-md">
+        <div class="flex items-center justify-center gap-2">
+            <i class="fa-solid fa-fire-flame-curved animate-pulse text-yellow-300"></i>
+            <span>متبقي 20 مقعداً فقط! خصم الانطلاقة الأولى سينتهي قريباً.</span>
+        </div>
+    </div>
+
+    <!-- أيقونة الحجز العائمة (تظهر عند النزول وترافق المستخدم) -->
+    <div id="floating-cta" class="fixed bottom-6 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-auto md:right-8 z-50 w-[90%] md:w-auto opacity-0 translate-y-10 transition-all duration-500 pointer-events-none">
+        <a href="#pricing" class="glow-button flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-darkOrange text-white px-8 py-3.5 md:py-4 rounded-full shadow-[0_10px_30px_rgba(243,156,18,0.6)] border-b-4 border-brand-darkOrange pointer-events-auto w-full transition-transform hover:-translate-y-1">
+            <i class="fa-solid fa-arrow-down animate-bounce text-xl"></i>
+            <span class="font-black text-lg md:text-xl tracking-wide">احجز مقعدك الآن</span>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 md:py-4 flex justify-between items-center relative z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="p-1.5 bg-orange-50 rounded-lg">
+                    <i class="fa-solid fa-lemon text-brand-orange text-2xl md:text-3xl"></i>
+                </div>
+                <span class="font-black text-xl md:text-2xl text-brand-green tracking-tight">أكاديمية الموالح</span>
+            </div>
+            <a href="#pricing" class="bg-brand-orange hover:bg-brand-darkOrange text-white px-5 py-2 md:px-8 md:py-2.5 rounded-full font-black text-xs md:text-sm shadow-md transition-all hover:scale-105 flex items-center gap-2">
+                احجز مقعدك
+                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-8 pb-16 md:pt-20 md:pb-24 overflow-hidden bg-white px-4">
+        <!-- أشكال هندسية للخلفية -->
+        <div class="absolute top-[-10%] right-[-10%] w-64 md:w-[40rem] h-64 md:h-[40rem] bg-orange-50 rounded-full blur-[80px] md:blur-[120px] -z-10 opacity-60"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-64 md:w-[40rem] h-64 md:h-[40rem] bg-green-50 rounded-full blur-[80px] md:blur-[120px] -z-10 opacity-60"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-orange-100 text-brand-darkOrange font-black text-xs md:text-sm mb-6 border border-orange-200">
+                🍊 فرصة للنخبة: دورة احتراف إدارة مزارع الموالح
+            </div>
+            
+            <h1 class="text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl font-black text-gray-900 leading-[1.2] mb-4 tracking-tight">
+                أسرار إنتاج <span class="text-brand-orange whitespace-nowrap">30 طن للفدان!</span>
+            </h1>
+            <h2 class="text-lg sm:text-2xl md:text-4xl text-gray-500 mb-8 font-bold underline decoration-brand-green decoration-4 underline-offset-8">
+                (أونلاين + يوم عملي تطبيقي)
+            </h2>
+            
+            <p class="text-sm sm:text-base md:text-2xl font-bold text-gray-600 mb-10 leading-relaxed max-w-3xl mx-auto px-2">
+                مع الخبير الدولي / <span class="text-brand-green font-black text-lg md:text-3xl">د. أنور عبد العزيز درهاب</span><br>
+                الدورة الآن أونلاين لتصلك أسرار المهنة أينما كنت!
+            </p>
+
+            <!-- العداد التنازلي (تصميم المربعات الحمراء) -->
+            <div class="mb-12 max-w-lg mx-auto">
+                <p class="text-xs md:text-sm font-black text-red-600 uppercase tracking-widest mb-4 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt-lightning animate-pulse"></i> 
+                    السعر سيرتفع فور انتهاء الوقت:
+                </p>
+                <div class="flex justify-center gap-2 md:gap-4" dir="ltr">
+                    <div class="timer-box">
+                        <span id="days" class="text-3xl md:text-5xl font-black leading-none">07</span>
+                        <span class="text-[10px] md:text-sm font-bold mt-1 uppercase text-red-100">يوم</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="hours" class="text-3xl md:text-5xl font-black leading-none">20</span>
+                        <span class="text-[10px] md:text-sm font-bold mt-1 uppercase text-red-100">ساعة</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="minutes" class="text-3xl md:text-5xl font-black leading-none">08</span>
+                        <span class="text-[10px] md:text-sm font-bold mt-1 uppercase text-red-100">دقيقة</span>
+                    </div>
+                    <div class="timer-box bg-red-700 border-red-900">
+                        <span id="seconds" class="text-3xl md:text-5xl font-black leading-none text-yellow-300">30</span>
+                        <span class="text-[10px] md:text-sm font-bold mt-1 uppercase text-red-100">ثانية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الفيديو -->
+            <div class="max-w-4xl mx-auto mb-10 relative group p-1.5 md:p-3 bg-gradient-to-br from-brand-green to-brand-orange rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl">
+                <div class="relative rounded-[1rem] md:rounded-[2rem] overflow-hidden bg-black aspect-video border-2 md:border-4 border-white">
+                    <iframe 
+                        class="absolute inset-0 w-full h-full"
+                        src="https://www.youtube-nocookie.com/embed/7VCDlR5pj4A?rel=0&modestbranding=1"
+                        title="تفاصيل الدورة"
+                        frameborder="0"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-orange hover:bg-brand-darkOrange text-white text-lg md:text-2xl font-black py-4 px-8 md:py-6 md:px-14 rounded-full shadow-[0_15px_30px_rgba(243,156,18,0.4)] transition-all hover:-translate-y-1 border-b-[4px] md:border-b-[6px] border-[#c0392b]">
+                تأكيد التفاصيل والحجز الآن
+                <i class="fa-solid fa-arrow-down animate-bounce"></i>
+            </a>
+            
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 md:gap-6 text-gray-500 font-bold text-[11px] md:text-sm px-2">
+                <span class="flex items-center gap-1.5 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200"><i class="fa-brands fa-youtube text-red-600 text-lg"></i> +60 ألف ساعة مشاهدة</span>
+                <span class="flex items-center gap-1.5 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200"><i class="fa-solid fa-users text-brand-green text-lg"></i> مجتمع يضم آلاف المهندسين</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- لمن هذه الدورة (Responsive Cards) -->
+    <section class="py-16 md:py-24 bg-gray-50 border-t border-gray-100 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col items-center text-center mb-12">
+                <div class="bg-red-50 text-red-700 px-6 py-2 rounded-full font-black text-sm md:text-lg mb-6 flex items-center gap-2 border border-red-200">
+                    <i class="fa-solid fa-ban"></i> ⚠️ الكورس ليس للمبتدئين!
+                </div>
+                <h2 class="text-2xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-tight">هذا المحتوى المتقدم مُصمم لـ:</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100 border-t-[6px] border-t-brand-green text-center feature-card">
+                    <div class="w-16 h-16 mx-auto bg-green-50 text-brand-green rounded-2xl flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3">المهندسين الزراعيين</h3>
+                    <p class="text-gray-500 font-bold text-sm md:text-base leading-relaxed">الراغبين في الوصول لمرحلة <strong>"الاستشاري"</strong> المحترف والموثوق.</p>
+                </div>
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100 border-t-[6px] border-t-brand-orange text-center feature-card">
+                    <div class="w-16 h-16 mx-auto bg-orange-50 text-brand-orange rounded-2xl flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-building-wheat"></i></div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3">كبار المستثمرين</h3>
+                    <p class="text-gray-500 font-bold text-sm md:text-base leading-relaxed">أصحاب المزارع الكبيرة (20 فدان فأكثر) لإدارة استثماراتهم علمياً.</p>
+                </div>
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100 border-t-[6px] border-t-blue-500 text-center feature-card">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-seedling"></i></div>
+                    <h3 class="text-xl md:text-2xl font-black mb-3">المزارعين الطموحين</h3>
+                    <p class="text-gray-500 font-bold text-sm md:text-base leading-relaxed">الباحثين عن الأسرار الفنية للوصول للمواصفات التصديرية العالية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ماذا ستتعلم (Curriculum) -->
+    <section class="py-16 md:py-24 bg-white px-4 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brand-orange font-black tracking-widest text-xs md:text-sm uppercase bg-orange-50 px-4 py-1.5 rounded-full">خطة الدورة</span>
+                <h2 class="text-2xl md:text-5xl font-black text-gray-900 mt-6 mb-4">ماذا ستتعلم في هذه الدورة؟</h2>
+                <p class="text-sm md:text-lg text-gray-500 font-bold">من الألف إلى الياء وفق "الأجندة الشهرية"</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Module 1 -->
+                <div class="bg-gray-50 rounded-[2rem] p-6 md:p-8 border border-gray-200 feature-card">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-200 pb-4">
+                        <div class="w-12 h-12 bg-orange-100 text-brand-orange rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3 class="text-lg md:text-xl font-black">الأجندة الشهرية</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700 text-sm md:text-base font-bold">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> البرتقال: أبو سرة، الصيفي.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> اليوسفي: الموركوت، البلدي.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> الليمون: اليوريكا، البنزهير.</li>
+                    </ul>
+                </div>
+                <!-- Module 2 -->
+                <div class="bg-gray-50 rounded-[2rem] p-6 md:p-8 border border-gray-200 feature-card">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-200 pb-4">
+                        <div class="w-12 h-12 bg-green-100 text-brand-green rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3 class="text-lg md:text-xl font-black">مراحل النمو</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700 text-sm md:text-base font-bold">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> إدارة التزهير والعقد بفاعلية.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> تقنيات التلوين والتحجيم للتصدير.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> مكافحة التشوهات ورفع الجودة.</li>
+                    </ul>
+                </div>
+                <!-- Module 3 -->
+                <div class="bg-gray-50 rounded-[2rem] p-6 md:p-8 border border-gray-200 feature-card md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-200 pb-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-layer-group"></i></div>
+                        <h3 class="text-lg md:text-xl font-black">البرامج التشغيلية</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700 text-sm md:text-base font-bold">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> برامج الري والتسميد العلمية.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> المكافحة المتكاملة (IPM).</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-green mt-1"></i> فنون التقليم لإدارة الشجرة.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المميزات (⭐) -->
+    <section class="py-16 md:py-24 bg-gray-900 text-white px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl md:text-5xl font-black text-center mb-12 text-brand-orange tracking-tight">⭐ مميزات الدورة:</h2>
+            
+            <div class="grid grid-cols-1 gap-4 md:gap-5">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-brand-green">
+                    <span class="text-3xl md:text-4xl shrink-0">🎥</span>
+                    <p class="text-sm md:text-lg font-bold leading-relaxed">الحصول على الكورس كاملًا مسجلًا للرجوع إليه في أي وقت.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-brand-orange">
+                    <span class="text-3xl md:text-4xl shrink-0">🔄</span>
+                    <p class="text-sm md:text-lg font-bold leading-relaxed">جميع التحديثات المستقبلية للكورس متاحة للمشتركين مجانًا.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-blue-500">
+                    <span class="text-3xl md:text-4xl shrink-0">📜</span>
+                    <p class="text-sm md:text-lg font-bold leading-relaxed">شهادة إتمام تدريب معتمدة رسمياً من نقابة المهن الزراعية.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-brand-green">
+                    <span class="text-3xl md:text-4xl shrink-0">👥</span>
+                    <p class="text-sm md:text-lg font-bold leading-relaxed">الانضمام إلى جروب خاص للمشتركين لمتابعة المناقشات وتبادل الخبرات.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-brand-orange">
+                    <span class="text-3xl md:text-4xl shrink-0">❓</span>
+                    <p class="text-sm md:text-lg font-bold leading-relaxed">إمكانية طرح الأسئلة والحصول على الإجابات المباشرة من الدكتور.</p>
+                </div>
+                <div class="bg-brand-orange/20 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-brand-orange shadow-lg">
+                    <span class="text-3xl md:text-4xl shrink-0">🌿</span>
+                    <p class="text-sm md:text-lg font-black text-white leading-relaxed">تدريب عملي داخل إحدى مزارع الموالح لمناقشة المشاكل وإيجاد حلول.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-6 flex items-center gap-4 md:gap-6 border-r-[6px] border-purple-500">
+                    <span class="text-3xl md:text-4xl shrink-0">📊</span>
+                    <p class="text-sm md:text-lg font-bold leading-relaxed">شرح منظم ومبسط باستخدام عروض تقديمية علمية (PowerPoint).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تراكم القيمة (Value Stacking) -->
+    <section class="py-16 md:py-24 bg-white px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gray-50 rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 border border-gray-200 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-full h-2 bg-gradient-to-l from-brand-green to-brand-orange"></div>
+                <h2 class="text-2xl md:text-4xl font-black text-center mb-8 md:mb-12 text-brand-darkGreen leading-tight">القيمة الحقيقية التي ستحصل عليها</h2>
+                
+                <div class="space-y-4 md:space-y-6 mb-10 text-sm md:text-lg font-bold text-gray-700">
+                    <div class="flex justify-between items-center border-b border-gray-200 pb-3 md:pb-4">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-green"></i> خبرة استشاري دولي</span>
+                        <span class="text-gray-400 line-through">5,000 ج</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-gray-200 pb-3 md:pb-4">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-green"></i> كورس مسجل وتحديثات</span>
+                        <span class="text-gray-400 line-through">2,000 ج</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-gray-200 pb-3 md:pb-4">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-green"></i> يوم عملي شامل الضيافة</span>
+                        <span class="text-gray-400 line-through">1,500 ج</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-gray-200 pb-3 md:pb-4">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-green"></i> شهادة معتمدة من النقابة</span>
+                        <span class="text-gray-400 line-through">1,500 ج</span>
+                    </div>
+                    <div class="flex justify-between items-center pb-3 md:pb-4">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-green"></i> ملفات الشرح PowerPoint</span>
+                        <span class="text-gray-400 line-through">1,000 ج</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 text-center border border-brand-orange/30 shadow-sm">
+                    <p class="text-sm md:text-xl text-gray-500 font-bold mb-2">إجمالي القيمة: <span class="line-through text-red-500 font-black">11,000 جنيه</span></p>
+                    <div class="flex flex-col items-center justify-center mt-2">
+                        <span class="text-base md:text-2xl font-black text-gray-800 mb-1">استثمارك اليوم فقط:</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-5xl md:text-7xl font-black text-brand-green tracking-tighter">1797</span>
+                            <span class="text-xl md:text-3xl font-black text-gray-800">ج.م</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة (FAQ - 3 Questions) -->
+    <section class="py-16 md:py-24 bg-gray-50 border-t border-gray-200 px-4">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-4xl font-black text-center text-gray-900 mb-10">أسئلة شائعة قبل الحجز 💬</h2>
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <details class="bg-white border border-gray-200 rounded-2xl shadow-sm group" open>
+                    <summary class="px-5 py-4 md:px-8 md:py-6 font-black text-sm md:text-xl text-gray-900 flex justify-between items-center transition-colors group-open:bg-brand-green/5">
+                        <span class="pr-2">ماذا لو فاتني موعد البث المباشر لإحدى المحاضرات؟ هل ستضيع عليّ؟</span>
+                        <i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition-transform duration-300 shrink-0"></i>
+                    </summary>
+                    <div class="px-5 md:px-8 pb-5 md:pb-6 text-gray-600 font-bold leading-relaxed text-xs md:text-lg pt-4 border-t border-gray-100">
+                        بالتأكيد لا! نحن نقدر وقتك واحتياجاتك، لذا جميع محاضرات الدورة يتم تسجيلها بجودة عالية ، لتتمكن من مشاهدتها والرجوع إليها في أي وقت ومن أي جهاز مدى الحياة، ولن تفوتك أي معلومة أبداً.
+                    </div>
+                </details>
+                <!-- Q2 -->
+                <details class="bg-white border border-gray-200 rounded-2xl shadow-sm group">
+                    <summary class="px-5 py-4 md:px-8 md:py-6 font-black text-sm md:text-xl text-gray-900 flex justify-between items-center transition-colors group-open:bg-brand-green/5">
+                        <span class="pr-2">هل الكورس مناسب للمبتدئين تماماً؟</span>
+                        <i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition-transform duration-300 shrink-0"></i>
+                    </summary>
+                    <div class="px-5 md:px-8 pb-5 md:pb-6 text-gray-600 font-bold leading-relaxed text-xs md:text-lg pt-4 border-t border-gray-100">
+                        لضمان أقصى استفادة، الدورة موجهة للمهندسين والمزارعين والمستثمرين الذين يمتلكون أراضٍ أو خلفية مبدئية ويبحثون عن تفاصيل الاحتراف للوصول للمواصفات التصديرية.
+                    </div>
+                </details>
+                <!-- Q3 -->
+                <details class="bg-white border border-gray-200 rounded-2xl shadow-sm group">
+                    <summary class="px-5 py-4 md:px-8 md:py-6 font-black text-sm md:text-xl text-gray-900 flex justify-between items-center transition-colors group-open:bg-brand-green/5">
+                        <span class="pr-2">هل الشهادة معتمدة رسمياً؟ وكيف سأحصل عليها؟</span>
+                        <i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition-transform duration-300 shrink-0"></i>
+                    </summary>
+                    <div class="px-5 md:px-8 pb-5 md:pb-6 text-gray-600 font-bold leading-relaxed text-xs md:text-lg pt-4 border-t border-gray-100">
+                        نعم، ستحصل على شهادة إتمام تدريب معتمدة رسمياً من نقابة المهن الزراعية بالبحيرة بعد إتمام الدورة بنجاح.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الدفع (Checkout) -->
+    <section id="pricing" class="py-16 md:py-24 bg-gray-50 relative px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-[2rem] md:rounded-[4rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden border border-gray-100 flex flex-col transition-all">
+                
+                <div class="bg-brand-darkGreen p-8 md:p-14 text-center relative overflow-hidden">
+                    <div class="inline-block bg-red-600 text-white text-[10px] md:text-sm font-black px-4 py-2 rounded-full animate-pulse shadow-md border border-red-400 mb-4">
+                        ⚠️ العدد محدود جدا متبقي 20 مقعد فقط
+                    </div>
+                    <h2 class="text-2xl md:text-5xl font-black text-white mt-2 leading-tight">تأكيد حجز مقعدك الآن</h2>
+                    <p class="text-green-100 mt-2 md:mt-4 text-sm md:text-xl font-bold">بادر بالتسجيل بمناسبة الانطلاقة الأولى</p>
+                </div>
+
+                <div class="p-6 md:p-16 text-center">
+                    <div class="mb-8 md:mb-12">
+                        <div class="inline-block bg-red-50 text-red-600 font-black px-4 py-2 md:px-6 md:py-2 rounded-full border border-red-200 mb-6 text-[10px] md:text-sm animate-pulse">
+                            ⚠️ التخفيض الحالي لن يبقى طويلاً (السعر سيزيد قريباً)
+                        </div>
+                        
+                        <div class="flex items-center justify-center gap-3 md:gap-6 text-gray-900 mt-2">
+                            <span class="text-[4.5rem] sm:text-[6rem] md:text-[8rem] font-black leading-none text-brand-green tracking-tighter">1797</span>
+                            <div class="text-right flex flex-col justify-center">
+                                <span class="text-2xl md:text-4xl font-black">ج.م</span>
+                                <span class="text-sm md:text-xl text-gray-400 font-bold line-through">بدلاً من 11,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-12 border border-gray-200 text-right mb-10 shadow-inner">
+                        <h4 class="font-black text-lg md:text-2xl mb-6 md:mb-8 text-brand-darkGreen flex items-center gap-2 md:gap-3 border-b border-gray-200 pb-3 md:pb-4">
+                            <i class="fa-solid fa-shield-halved text-brand-orange text-xl md:text-2xl"></i> خطوات الحجز السريعة:
+                        </h4>
+                        <div class="space-y-6 md:space-y-8">
+                            <div>
+                                <p class="text-gray-800 text-sm md:text-xl font-bold mb-3 md:mb-4 flex items-center gap-2 md:gap-3">
+                                    <span class="bg-brand-green text-white w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center font-black shrink-0 text-xs md:text-base">1</span>
+                                    حول المبلغ (1797 ج) على فودافون كاش أو انستا باي:
+                                </p>
+                                <div class="bg-white border-2 border-brand-orange/40 py-4 md:py-6 rounded-xl md:rounded-2xl text-center shadow-sm relative">
+                                    <span class="text-2xl md:text-5xl font-black text-brand-orange tracking-[0.1em]" dir="ltr">01069339503</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2 md:gap-3">
+                                <span class="bg-brand-green text-white w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center font-black shrink-0 text-xs md:text-base mt-0.5">2</span>
+                                <p class="text-gray-800 text-sm md:text-xl font-bold leading-relaxed">أرسل <strong class="text-brand-green underline decoration-brand-orange decoration-2 md:decoration-4 underline-offset-4">صورة التحويل</strong> فوراً عبر الواتساب لتأكيد مقعدك.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/201069339503?text=مرحباً%20دكتور%20أنور،%20أريد%20تأكيد%20حجز%20مقعدي%20في%20دورة%20الموالح." target="_blank" class="glow-button flex items-center justify-center gap-3 md:gap-4 bg-[#25D366] hover:bg-[#1ebd5c] text-white text-xl md:text-4xl font-black py-4 md:py-6 rounded-full transition-transform hover:-translate-y-1 w-full border-b-[4px] md:border-b-[6px] border-[#189a46]">
+                        <i class="fa-brands fa-whatsapp text-3xl md:text-5xl"></i>
+                        أرسل صورة التحويل الآن
+                    </a>
+                    
+                    <div class="mt-6 md:mt-8 flex items-center justify-center gap-2 text-gray-500 font-bold text-[10px] md:text-sm">
+                        <i class="fa-solid fa-lock text-green-600"></i> بياناتك وعملية الدفع آمنة تماماً 100%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 pt-12 md:pt-20 pb-8 md:pb-12 border-t-[6px] md:border-t-[8px] border-brand-orange text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="bg-white/5 inline-flex items-center gap-2 md:gap-3 px-6 py-3 md:px-8 md:py-4 rounded-2xl md:rounded-3xl mb-8 md:mb-12 border border-white/10">
+                <i class="fa-solid fa-lemon text-brand-orange text-xl md:text-3xl"></i>
+                <span class="text-white font-black text-lg md:text-2xl">أكاديمية الموالح</span>
+            </div>
+            <p class="text-gray-500 text-[10px] md:text-sm font-bold leading-loose border-t border-white/10 pt-6 md:pt-8 max-w-lg mx-auto">
+                جميع الحقوق محفوظة &copy; 2026 - أكاديمية الموالح (د. أنور درهاب) <br/>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Timer & UI Script -->
+    <script>
+        // إظهار الزر العائم وتأثيرات الظهور
+        window.addEventListener('scroll', function() {
+            var cta = document.getElementById('floating-cta');
+            if (window.scrollY > 500) { 
+                cta.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                cta.classList.add('opacity-100', 'translate-y-0');
+            } else { 
+                cta.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                cta.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+
+        // 7 days, 20 hours, 8 mins, 30 secs
+        let totalSeconds = (7 * 24 * 60 * 60) + (20 * 60 * 60) + (8 * 60) + 30;
+
+        function updateTimer() {
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                return;
+            }
+            totalSeconds--;
+
+            const d = Math.floor(totalSeconds / (24 * 60 * 60));
+            const h = Math.floor((totalSeconds % (24 * 60 * 60)) / (60 * 60));
+            const m = Math.floor((totalSeconds % (60 * 60)) / 60);
+            const s = Math.floor(totalSeconds % 60);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
+
+
+
